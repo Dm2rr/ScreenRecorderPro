@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: file:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>Screen Recorder Pro</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">◉</div><div><strong>SCREEN<span>PRO</span></strong><small>STUDIO · 2.1</small></div></div>
+      <div class="top-status"><i class="status-dot"></i><span id="statusText">جاهز للتسجيل</span><span class="version" id="versionText">v2.1</span></div>
+      <div class="window-actions"><button id="minBtn" title="تصغير">—</button><button id="maxBtn" title="تكبير">□</button><button id="closeBtn" class="close" title="إغلاق">×</button></div>
+    </header>
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="side-label">مساحة العمل</div>
+        <button class="nav-item active" data-page="studio"><span>◫</span> الاستوديو</button>
+        <button class="nav-item" data-page="library"><span>▤</span> مكتبة الوسائط <b id="libraryCount">0</b></button>
+        <button class="nav-item" data-page="settings"><span>⚙</span> الإعدادات</button>
+        <div class="sidebar-bottom"><div class="storage-card"><div class="storage-icon">▣</div><div><b>مجلد الحفظ</b><small id="folderLabel">Videos / ScreenRecorderPro</small></div><button id="folderQuick" title="تغيير المجلد">↗</button></div><div class="sidebar-footer">SCREEN RECORDER PRO <span>•</span> WINDOWS</div></div>
+      </aside>
+      <main class="main-area">
+        <section class="page active" id="page-studio">
+          <div class="page-heading"><div><div class="eyebrow">CAPTURE WORKSPACE</div><h1>استوديو التسجيل</h1><p>التقط شاشتك وصوتك بجودة عالية وتحكم كامل.</p></div><button class="btn btn-ghost" id="floatingBtn">▱ الشريط العائم</button></div>
+          <div class="studio-grid">
+            <div class="panel capture-panel">
+              <div class="panel-head"><div><span class="panel-kicker">01 / SOURCE</span><h2>مصدر الالتقاط</h2></div><button class="icon-button" id="refreshSources" title="تحديث المصادر">↻</button></div>
+              <div class="source-preview" id="sourcePreview"><div class="preview-placeholder"><div class="monitor-icon">▣</div><b>اختر الشاشة أو نافذة التطبيق</b><span>سيظهر معاين المصدر هنا</span></div></div>
+              <div class="source-row"><div><label>المصدر المحدد</label><strong id="sourceName">لم يتم اختيار مصدر</strong></div><button class="btn btn-secondary" id="chooseSource">اختيار المصدر <span>⌄</span></button></div>
+              <div class="capture-modes"><button class="mode-chip selected" data-mode="screen">▣ الشاشة</button><button class="mode-chip" data-mode="window">▱ نافذة / لعبة</button></div>
+              <div class="divider"></div>
+              <div class="panel-head compact"><div><span class="panel-kicker">02 / OUTPUT</span><h2>جودة التسجيل</h2></div><span class="live-pill">LIVE CONFIG</span></div>
+              <div class="settings-row three"><div class="field"><label for="qualitySelect">الدقة</label><select id="qualitySelect"><option value="1080">Full HD · 1080p</option><option value="720">HD · 720p</option><option value="480">SD · 480p</option></select></div><div class="field"><label for="fpsSelect">معدل الإطارات</label><select id="fpsSelect"><option value="30">30 FPS</option><option value="60">60 FPS</option></select></div><div class="field"><label for="bitrateSelect">معدل البت</label><select id="bitrateSelect"><option value="2500000">اقتصادي</option><option value="5000000">متوازن</option><option value="9000000" selected>مرتفع</option><option value="14000000">فائق</option></select></div></div>
+            </div>
+            <div class="panel control-panel">
+              <div class="panel-head"><div><span class="panel-kicker">03 / AUDIO</span><h2>مصادر الصوت</h2></div><div class="audio-wave">▂▅▃▇▅</div></div>
+              <div class="audio-control"><div class="audio-symbol mic">♬</div><div class="audio-info"><b>الميكروفون</b><small>صوتك وتعليقك المباشر</small></div><label class="switch"><input type="checkbox" id="micToggle" checked><span></span></label></div>
+              <div class="field mic-field"><label for="micSelect">جهاز الإدخال</label><select id="micSelect"><option value="">جاري تحميل الأجهزة...</option></select></div>
+              <div class="audio-control"><div class="audio-symbol system">◖</div><div class="audio-info"><b>صوت النظام</b><small>صوت اللعبة والتطبيقات</small></div><label class="switch"><input type="checkbox" id="systemToggle" checked><span></span></label></div>
+              <div class="audio-note">قد يختلف دعم التقاط صوت النظام حسب إصدار Windows ومصدر الالتقاط.</div>
+              <div class="divider"></div>
+              <div class="panel-head compact"><div><span class="panel-kicker">04 / CONTROL</span><h2>التحكم بالتسجيل</h2></div></div>
+              <div class="record-timer" id="timer">00:00:00</div><div class="record-state"><i id="recordDot"></i><span id="recordState">جاهز لبدء جلسة جديدة</span></div>
+              <div class="record-actions"><button class="record-button" id="recordBtn"><i></i><span>بدء التسجيل</span></button><button class="pause-button" id="pauseBtn" disabled title="إيقاف مؤقت">Ⅱ</button><button class="snapshot-button" id="snapshotBtn" title="التقاط صورة">▧</button></div>
+              <div class="control-foot"><span>اختصار التسجيل <kbd>F9</kbd></span><span>إيقاف مؤقت <kbd>F10</kbd></span></div>
+            </div>
+          </div>
+          <div class="bottom-grid"><div class="panel quick-panel"><div class="quick-icon purple">▧</div><div><b>لقطة شاشة فورية</b><small>احفظ صورة PNG للمصدر المحدد</small></div><button class="btn btn-secondary" id="quickShot">التقاط صورة</button></div><div class="panel quick-panel"><div class="quick-icon blue">▤</div><div><b>تسجيلاتك الأخيرة</b><small>اعرض التسجيلات والصور المحفوظة</small></div><button class="btn btn-secondary" id="openLibrary">فتح المكتبة</button></div></div>
+        </section>
+        <section class="page" id="page-library">
+          <div class="page-heading"><div><div class="eyebrow">YOUR CONTENT</div><h1>مكتبة الوسائط</h1><p>كل تسجيلات الشاشة ولقطات الصور في مكان واحد.</p></div><button class="btn btn-secondary" id="refreshLibrary">↻ تحديث المكتبة</button></div>
+          <div class="library-toolbar"><div class="filter-tabs"><button class="filter-tab active" data-filter="all">الكل</button><button class="filter-tab" data-filter="video">الفيديوهات</button><button class="filter-tab" data-filter="image">الصور</button></div><div class="search-box">⌕ <input id="librarySearch" placeholder="ابحث في ملفاتك..."></div></div>
+          <div class="media-grid" id="mediaGrid"><div class="empty-state"><div>▤</div><b>مكتبتك فارغة حالياً</b><span>ابدأ بتسجيل الشاشة أو التقاط صورة لتظهر ملفاتك هنا.</span></div></div>
+        </section>
+        <section class="page" id="page-settings">
+          <div class="page-heading"><div><div class="eyebrow">PERSONALIZE STUDIO</div><h1>الإعدادات</h1><p>خصص تجربة التسجيل ومسارات الحفظ والاختصارات.</p></div></div>
+          <div class="settings-layout">
+            <div class="panel settings-card"><div class="panel-head"><div><span class="panel-kicker">STORAGE</span><h2>التخزين والحفظ</h2></div></div><div class="setting-line"><div><b>مجلد حفظ الملفات</b><small id="settingsFolder">—</small></div><button class="btn btn-secondary" id="chooseFolderBtn">اختيار مجلد</button></div><div class="setting-line"><div><b>إظهار الشريط العائم عند التشغيل</b><small>أدوات تحكم سريعة فوق النوافذ، ولا يظهر في التسجيل على إصدارات Windows المدعومة</small></div><label class="switch"><input type="checkbox" id="floatingToggle" checked><span></span></label></div><div class="setting-line"><div><b>التشغيل مع Windows</b><small>تشغيل التطبيق تلقائياً بعد تسجيل الدخول</small></div><label class="switch"><input type="checkbox" id="startupToggle"><span></span></label></div><div class="setting-line"><div><b>الإغلاق إلى الخلفية</b><small>زر × يخفي التطبيق ويتركه يعمل بجانب الساعة</small></div><label class="switch"><input type="checkbox" id="trayToggle" checked><span></span></label></div></div>
+            <div class="panel settings-card"><div class="panel-head"><div><span class="panel-kicker">KEYBOARD</span><h2>اختصارات لوحة المفاتيح</h2></div></div><div class="hotkey-line"><div><b>بدء / إيقاف التسجيل</b><small>تبديل حالة التسجيل</small></div><select id="hotkeyRecord"><option>F9</option><option>F6</option><option>F7</option><option>F8</option><option>F12</option></select></div><div class="hotkey-line"><div><b>إيقاف مؤقت / استكمال</b><small>التحكم في الجلسة الحالية</small></div><select id="hotkeyPause"><option>F10</option><option>F5</option><option>F6</option><option>F7</option><option>F8</option></select></div><div class="hotkey-line"><div><b>التقاط صورة</b><small>حفظ لقطة للمصدر المحدد</small></div><select id="hotkeyShot"><option>F11</option><option>F3</option><option>F4</option><option>F5</option><option>F12</option></select></div><button class="btn btn-primary" id="saveHotkeys">حفظ الاختصارات</button></div>
+            <div class="panel settings-card"><div class="panel-head"><div><span class="panel-kicker">ABOUT</span><h2>حول التطبيق</h2></div><span class="version-badge">2.1.0</span></div><p class="about-copy">Screen Recorder Pro — استوديو تسجيل سطح المكتب لنظام Windows. مبني باستخدام Electron و Chromium MediaRecorder و Web Audio API.</p><div class="setting-line"><div><b>تحديثات التطبيق</b><small id="updateStatus">تحقق من أحدث إصدار من خادم النشر الرسمي.</small></div><button class="btn btn-primary" id="checkUpdateBtn">التحقق من التحديث</button></div><div class="tech-tags"><span>Electron 28</span><span>Node.js 18+</span><span>MediaRecorder</span><span>Web Audio</span><span>IPC Isolation</span></div></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="modal-backdrop" id="sourceModal"><div class="modal"><div class="modal-head"><div><span class="panel-kicker">CAPTURE SOURCE</span><h2>اختر مصدر الالتقاط</h2></div><button class="icon-button" id="closeSource">×</button></div><div class="source-list" id="sourceList"><div class="empty-state">جاري البحث عن الشاشات والنوافذ...</div></div><div class="modal-actions"><button class="btn btn-secondary" id="cancelSource">إلغاء</button><button class="btn btn-primary" id="confirmSource" disabled>اعتماد المصدر</button></div></div></div>
+  </div>
+  <script src="renderer.js"></script>
+</body></html>

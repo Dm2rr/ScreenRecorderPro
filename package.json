@@ -1,0 +1,74 @@
+{
+  "name": "screen-recorder-pro",
+  "version": "2.1.0",
+  "description": "Professional Windows screen recorder with background tray, floating controls and release updates.",
+  "main": "src/main.js",
+  "author": "Screen Recorder Pro",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/renderer.js && node --check src/floating.js && node --check src/player.js",
+    "build": "electron-builder --win nsis",
+    "build:dir": "electron-builder --win dir"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.screenrecorderpro.desktop",
+    "productName": "Screen Recorder Pro",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "README.md",
+      "LICENSE.txt"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Screen Recorder Pro",
+      "allowElevation": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico"
+    },
+    "artifactName": "ScreenRecorderPro-Setup-${version}.${ext}",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "dm2rr",
+        "repo": "ScreenRecorderPro",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
